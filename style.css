@@ -1,0 +1,653 @@
+/* =============================================================
+ * IwannaBeTall — style.css
+ * =============================================================
+ * Modern, minimal dark-theme UI for the body height scaling tool.
+ *
+ * Layout:
+ *   - Fixed left sidebar (control panel)   280px
+ *   - Fluid main content area              remaining width
+ *
+ * Color palette:
+ *   --bg-deep        Very dark base
+ *   --bg-panel       Sidebar background
+ *   --bg-card        Card / surface background
+ *   --accent         Primary accent (cyan-blue)
+ *   --accent-green   Success / aligned state
+ *   --accent-orange  Warning state
+ *   --text-primary   Main text color
+ *   --text-secondary Muted text
+ * ============================================================= */
+
+/* ── CSS Custom Properties ─────────────────────────────────── */
+:root {
+    --bg-deep:        #07070d;
+    --bg-panel:       #0e0e18;
+    --bg-card:        #13131f;
+    --bg-input:       #1a1a2a;
+    --border:         rgba(255, 255, 255, 0.08);
+    --border-focus:   rgba(0, 212, 255, 0.4);
+    --accent:         #00d4ff;
+    --accent-dim:     rgba(0, 212, 255, 0.15);
+    --accent-green:   #00ff88;
+    --accent-green-dim: rgba(0, 255, 136, 0.15);
+    --accent-orange:  #ffaa00;
+    --accent-red:     #ff4466;
+    --text-primary:   #e8e8f0;
+    --text-secondary: #8888a0;
+    --text-muted:     #555568;
+    --radius-sm:      6px;
+    --radius-md:      10px;
+    --radius-lg:      14px;
+    --shadow-glow:    0 0 30px rgba(0, 212, 255, 0.08);
+    --panel-width:    280px;
+    --transition:     0.2s ease;
+}
+
+/* ── Reset & Base ──────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 14px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Left Control Panel ────────────────────────────────────── */
+.control-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--panel-width);
+    height: 100vh;
+    background: var(--bg-panel);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 100;
+    scrollbar-width: thin;
+    scrollbar-color: var(--text-muted) transparent;
+}
+
+.control-panel::-webkit-scrollbar {
+    width: 4px;
+}
+.control-panel::-webkit-scrollbar-thumb {
+    background: var(--text-muted);
+    border-radius: 4px;
+}
+
+/* Panel Header / Branding */
+.panel-header {
+    padding: 20px 18px 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--accent);
+}
+
+.logo h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+}
+
+.logo h1 span {
+    color: var(--accent);
+}
+
+.tagline {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    margin-top: 4px;
+    font-weight: 300;
+}
+
+/* Panel Sections */
+.panel-section {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.panel-section:last-child {
+    border-bottom: none;
+}
+
+.section-title {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.section-title svg {
+    opacity: 0.5;
+}
+
+/* Input Groups */
+.input-group {
+    margin-bottom: 12px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    transition: border-color var(--transition);
+}
+
+.input-wrapper:focus-within {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.input-wrapper input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    padding: 9px 10px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    font-weight: 500;
+    width: 0;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.input-wrapper input::-webkit-inner-spin-button,
+.input-wrapper input::-webkit-outer-spin-button {
+    opacity: 0.5;
+}
+
+.input-unit {
+    padding: 0 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    user-select: none;
+}
+
+/* Live Scale Preview */
+.scale-preview {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    padding: 8px 10px;
+    background: var(--accent-dim);
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(0, 212, 255, 0.12);
+}
+
+.scale-preview-label {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+.scale-preview-value {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Buttons */
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition);
+    margin-bottom: 8px;
+    text-decoration: none;
+}
+
+.btn:last-child {
+    margin-bottom: 0;
+}
+
+.btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.btn svg {
+    flex-shrink: 0;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #000;
+    font-weight: 600;
+}
+.btn-primary:hover {
+    background: #33dfff;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.25);
+}
+
+.btn-secondary {
+    background: var(--bg-input);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+}
+.btn-secondary:hover {
+    background: #222238;
+    border-color: var(--text-muted);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+}
+.btn-outline:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: var(--text-muted);
+}
+
+.btn-accent {
+    background: linear-gradient(135deg, var(--accent), #0090ff);
+    color: #000;
+    font-weight: 600;
+    border: none;
+}
+.btn-accent:hover {
+    box-shadow: 0 0 24px rgba(0, 212, 255, 0.3);
+    transform: translateY(-1px);
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--text-secondary);
+    border: none;
+}
+.btn-ghost:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.upload-label {
+    cursor: pointer;
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 6px 0 10px;
+}
+
+/* Status Indicator */
+.status-area {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 4px;
+    flex-shrink: 0;
+    transition: background var(--transition);
+}
+
+.status-idle      { background: var(--text-muted); }
+.status-loading   { background: var(--accent-orange); animation: pulse-dot 1s infinite; }
+.status-active    { background: var(--accent); animation: pulse-dot 1.5s infinite; }
+.status-success   { background: var(--accent-green); }
+.status-warning   { background: var(--accent-orange); }
+.status-error     { background: var(--accent-red); }
+
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.4; transform: scale(0.8); }
+}
+
+.status-text {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+}
+
+/* Footer / Help */
+.panel-footer {
+    margin-top: auto;
+}
+
+.info-text {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+}
+
+.info-text strong {
+    color: var(--text-secondary);
+}
+
+/* ── Main Content Area ─────────────────────────────────────── */
+.main-content {
+    margin-left: var(--panel-width);
+    flex: 1;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* ── Camera Section ────────────────────────────────────────── */
+/*
+ * The camera area now fills ~80% of the available viewport width
+ * (minus the sidebar) and uses a 16:9 aspect ratio for a large,
+ * immersive, cinematic feel.  A max-height prevents it from
+ * pushing results off-screen on ultra-wide monitors.
+ */
+.camera-section {
+    width: 100%;
+    max-width: min(80vw, calc(100vw - var(--panel-width) - 40px));
+    margin-bottom: 28px;
+}
+
+.camera-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    max-height: calc(100vh - 80px);
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-glow), 0 4px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* Video and overlay canvas fill the wrapper */
+.camera-wrapper video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Mirror for selfie mode */
+    transform: scaleX(-1);
+}
+
+.camera-wrapper #overlay-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 2;
+    pointer-events: none;
+}
+/* During transformation animation — let the taller canvas scale to fit */
+.camera-wrapper.transforming {
+    overflow: visible;
+}
+
+.camera-wrapper.transforming #overlay-canvas {
+    object-fit: contain;
+}
+/* Camera Placeholder */
+.camera-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    z-index: 1;
+}
+
+.camera-placeholder p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.placeholder-hint {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+/* Alignment Indicator Badge */
+.alignment-indicator {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.alignment-indicator.aligned {
+    background: rgba(0, 255, 136, 0.18);
+    color: var(--accent-green);
+    border: 1px solid rgba(0, 255, 136, 0.3);
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.15);
+}
+
+.alignment-indicator.not-aligned {
+    background: rgba(255, 170, 0, 0.15);
+    color: var(--accent-orange);
+    border: 1px solid rgba(255, 170, 0, 0.25);
+}
+
+.alignment-indicator.feet-warning {
+    background: rgba(255, 68, 102, 0.18);
+    color: var(--accent-red);
+    border: 1px solid rgba(255, 68, 102, 0.3);
+    box-shadow: 0 0 20px rgba(255, 68, 102, 0.15);
+    animation: pulse-feet-warning 1.5s ease infinite;
+}
+
+@keyframes pulse-feet-warning {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.7; }
+}
+
+/* Auto-Capture Countdown (removed — instant capture now) */
+
+/* Camera Flash Effect */
+.flash-overlay {
+    position: absolute;
+    inset: 0;
+    background: white;
+    z-index: 15;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.1s ease;
+}
+
+.flash-overlay.flash-active {
+    animation: flash-anim 0.4s ease-out forwards;
+}
+
+@keyframes flash-anim {
+    0%   { opacity: 0.9; }
+    100% { opacity: 0; }
+}
+
+/* ── In-Camera Height HUD ──────────────────────────────────── */
+/* Floating overlay inside the camera-wrapper, shown during the
+   growth animation to display current height + progress bar.  */
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.height-hud {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 14;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px 10px;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    pointer-events: none;
+    animation: fadeInUp 0.35s ease;
+}
+
+.height-hud #hud-height-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+}
+
+.hud-progress-wrap {
+    width: 160px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.hud-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-green));
+    border-radius: 2px;
+    transition: width 0.05s linear;
+}
+
+/* ── Post-Transform Info (sidebar panel) ───────────────────── */
+.transform-info {
+    margin-bottom: 12px;
+    padding: 8px 10px;
+    background: var(--accent-green-dim);
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(0, 255, 136, 0.12);
+    text-align: center;
+}
+
+.transform-info-text {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-green);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ── Utility Classes ───────────────────────────────────────── */
+.hidden {
+    display: none !important;
+}
+
+/* ── Responsive Adjustments ────────────────────────────────── */
+@media (max-width: 1024px) {
+    :root {
+        --panel-width: 240px;
+    }
+    .main-content {
+        padding: 14px;
+    }
+    .camera-section {
+        max-width: calc(100vw - var(--panel-width) - 28px);
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+
+    .control-panel {
+        position: relative;
+        width: 100%;
+        height: auto;
+        max-height: none;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 16px;
+    }
+
+    .camera-section {
+        max-width: 100%;
+    }
+}
+
+/* ── Scrollbar for main content ────────────────────────────── */
+.main-content::-webkit-scrollbar {
+    width: 6px;
+}
+.main-content::-webkit-scrollbar-thumb {
+    background: var(--text-muted);
+    border-radius: 4px;
+}
+
+/* ── Selection color ───────────────────────────────────────── */
+::selection {
+    background: var(--accent-dim);
+    color: var(--accent);
+}
